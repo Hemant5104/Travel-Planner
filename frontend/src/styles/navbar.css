@@ -1,0 +1,27 @@
+/* ═══ NAVBAR ═══ */
+.navbar{position:fixed;top:0;left:0;width:100%;padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center;z-index:500;transition:background .3s ease}
+.navbar.scrolled{background:rgba(10,10,10,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border-glass)}
+.nav-logo{display:flex;align-items:center;gap:.6rem;font-family:var(--font-serif);font-size:1.4rem;font-weight:600;letter-spacing:.5px;cursor:pointer;color:#fff}
+.nav-logo svg{color:var(--accent)}
+.nav-pill{display:flex;gap:0;background:var(--bg-glass);backdrop-filter:blur(12px);padding:.35rem;border-radius:var(--radius-pill);border:1px solid var(--border-glass)}
+.nav-pill a{padding:.6rem 1.4rem;border-radius:var(--radius-pill);font-size:.88rem;font-weight:500;color:var(--text-secondary);transition:all var(--transition-fast);position:relative;white-space:nowrap}
+.nav-pill a:hover{color:#fff}
+.nav-pill a.active{color:#fff;background:var(--bg-glass-strong)}
+.nav-pill a.active::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:5px;height:5px;background:var(--accent);border-radius:50%}
+.nav-right{display:flex;align-items:center;gap:.75rem}
+.nav-right .text-link{font-size:.85rem;color:var(--text-muted);transition:color var(--transition-fast);padding:.4rem .6rem}
+.nav-right .text-link:hover{color:#fff}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);background:var(--bg-glass);border:1px solid var(--border-glass);transition:all var(--transition-fast)}
+.icon-btn:hover{color:#fff;background:var(--bg-glass-strong);transform:scale(1.05)}
+.mobile-menu-btn{display:none}
+.mobile-menu{display:none}
+
+@media(max-width:1024px){
+  .nav-pill,.nav-right .text-link{display:none}
+  .mobile-menu-btn{display:flex}
+  .navbar{padding:1.2rem 1.5rem}
+  .mobile-menu{display:flex;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(10,10,10,.95);backdrop-filter:blur(20px);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+  .mobile-menu a{font-size:1.5rem;color:var(--text-secondary);transition:color .2s}
+  .mobile-menu a.active,.mobile-menu a:hover{color:#fff}
+  .mobile-menu .close-mobile{position:absolute;top:1.5rem;right:1.5rem}
+}
